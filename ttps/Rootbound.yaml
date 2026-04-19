@@ -1,0 +1,31 @@
+id: 1a5b5c6f-345d-42e9-9a1e-8b309bd76a5c
+name: Rootbound
+description: ---
+objective: 495a9828-cab1-44dd-a0ca-66e58177d8cc
+atomic_ordering:
+- 73244fb9-0e91-4fa0-8ea7-6f0de1b2c3ef
+- cbe2ffd2-7714-4eb0-a3e6-a8bb30c6500f
+abilities:
+ 73244fb9-0e91-4fa0-8ea7-6f0de1b2c3ef:
+  name:  SSH
+  tactic:  execution
+  technique_name:  "Command and Scripting Interpreter"
+  technique_id:  T1059.001
+  executors:
+   - sh:
+     platform: linux
+     command: |
+       git clone https://github.com/hacktifytechnologies/Rootbound /opt/hacktify/Rootbound
+       chmod +x /opt/hacktify/Rootbound/machine/setup.sh
+       bash /opt/hacktify/Rootbound/machine/setup.sh
+       sudo bash -c 'useradd -m dev && echo "dev:dev@123" | chpasswd'
+ cbe2ffd2-7714-4eb0-a3e6-a8bb30c6500f:
+  name:  Privilege escalation
+  tactic:  execution
+  technique_name:  "Command and Scripting Interpreter"
+  technique_id:  T1059.001
+  executors:
+   - sh:
+     platform: linux
+     command: |
+       sudo bash -c 'echo -e "#!/bin/bash\nPATH=/tmp:\$PATH\ntar -czf /tmp/backup.tar.gz /home/dev" > /usr/local/bin/backup.sh && chmod +x /usr/local/bin/backup.sh && echo "dev ALL=(ALL) NOPASSWD: /usr/local/bin/backup.sh" > /etc/sudoers.d/dev && chmod 440 /etc/sudoers.d/dev && echo "flag{lfi_ssh_path_hijack_root}" > /root/flag.txt && chmod 600 /root/flag.txt'

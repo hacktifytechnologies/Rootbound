@@ -1,0 +1,21 @@
+- id: ssh-user-creation-001
+  name: SSH User Creation
+  description: Clone Rootbound repo, run setup, then create SSH user 'dev' for CTF access
+  tactic: execution
+  technique:
+    attack_id: T1059.001
+    name: Command and Scripting Interpreter
+  platforms:
+    linux:
+      sh:
+        command: |
+          git clone https://github.com/hacktifytechnologies/Rootbound /opt/hacktify/Rootbound
+          chmod +x /opt/hacktify/Rootbound/machine/setup.sh
+          bash /opt/hacktify/Rootbound/machine/setup.sh
+          sudo bash -c 'useradd -m dev && echo "dev:dev@123" | chpasswd'
+        parsers: []
+        timeout: 300
+        cleanup: []
+        payloads: []
+        repeatable: false
+        variant: false

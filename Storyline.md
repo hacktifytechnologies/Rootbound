@@ -1,0 +1,2 @@
+SecureCorp Technologies, a classified defence contractor supporting Indian Air Force modernization programs, has reported suspicious activity on their internal training portal. Intelligence suggests an adversary group may have gained initial access and is attempting lateral movement toward sensitive systems.
+Your Mission: As part of the IAF Cyber Defence Unit, you are tasked with investigating the incident, identifying the attack vector, containing the breach, and documenting lessons learned to strengthen our defensive posture.
